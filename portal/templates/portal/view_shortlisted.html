@@ -1,0 +1,18 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<h2>Shortlisted Candidates for "{{ job.title }}"</h2>
+
+{% if shortlisted %}
+  <ul class="list-group">
+    {% for item in shortlisted %}
+      <li class="list-group-item">
+        {{ item.seeker.user.username }} - {{ item.seeker.resume.url }}
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>No candidates have been shortlisted yet.</p>
+{% endif %}
+
+<a href="{% url 'employer_dashboard' %}" class="btn btn-secondary mt-3">Back to Dashboard</a>
+{% endblock %}

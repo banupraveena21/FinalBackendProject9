@@ -1,0 +1,16 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6">
+    <h3>Register as Job Seeker</h3>
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+      <h5>User Info</h5>
+      {{ uform.as_p }}
+      <h5>Profile Info</h5>
+      {{ sform.as_p }}
+      <button type="submit" class="btn btn-success">Register</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

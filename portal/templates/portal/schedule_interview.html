@@ -1,0 +1,9 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<h3>Schedule Interview for {{ short.job.title }} and {{ short.seeker.user.username }}</h3>
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit" class="btn btn-primary">Set Interview</button>
+</form>
+{% endblock %}

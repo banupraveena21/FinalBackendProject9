@@ -1,0 +1,15 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<h2>{{ job.title }}</h2>
+<p>{{ job.description }}</p>
+<p><strong>Location:</strong> {{ job.location }}</p>
+<p><strong>Last apply date:</strong> {{ job.last_date }}</p>
+
+{% if user.is_authenticated and user.jobseeker %}
+  {% if not already_short %}
+  <a href="{% url 'shortlist_job' job.id %}" class="btn btn-warning">Shortlist Me</a>
+  {% else %}
+  <span class="text-success">Already Shortlisted</span>
+  {% endif %}
+{% endif %}
+{% endblock %}

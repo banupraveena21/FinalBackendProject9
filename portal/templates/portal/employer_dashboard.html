@@ -1,0 +1,22 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<h2>Employer Dashboard</h2>
+
+<h4 class="mt-4">Your Posted Jobs</h4>
+{% if jobs %}
+  <ul class="list-group">
+    {% for job in jobs %}
+      <li class="list-group-item">
+        <h5>{{ job.title }}</h5>
+        <p>{{ job.description|truncatechars:100 }}</p>
+        <small>Posted on: {{ job.created_at|date:"M d, Y" }}</small><br>
+        <a href="{% url 'view_shortlisted' job.id %}" class="btn btn-outline-primary btn-sm mt-2">View Shortlisted</a>
+      </li>
+    {% endfor %}
+  </ul>
+{% else %}
+  <p>You haven't posted any jobs yet.</p>
+{% endif %}
+
+<a href="{% url 'post_job' %}" class="btn btn-success mt-4">Post New Job</a>
+{% endblock %}

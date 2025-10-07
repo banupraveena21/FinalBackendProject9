@@ -1,0 +1,25 @@
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #f8f9fa;
+}
+
+.navbar {
+  margin-bottom: 20px;
+}
+
+h2, h3 {
+  color: #343a40;
+}
+
+.btn {
+  margin-top: 10px;
+}
+
+.container {
+  padding-bottom: 50px;
+}
+
+.list-group-item {
+  background-color: #fff;
+  border-color: #dee2e6;
+}

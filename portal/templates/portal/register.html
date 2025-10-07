@@ -1,0 +1,11 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-6 text-center">
+    <h3>Register on JobPortal</h3>
+    <p>Choose your role:</p>
+    <a href="{% url 'register_employer' %}" class="btn btn-success btn-lg m-2">I'm an Employer</a>
+    <a href="{% url 'register_seeker' %}" class="btn btn-primary btn-lg m-2">I'm a Job Seeker</a>
+  </div>
+</div>
+{% endblock %}

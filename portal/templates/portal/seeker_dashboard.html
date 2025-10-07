@@ -1,0 +1,19 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<h3>Welcome, {{ seeker.user.username }}</h3>
+<h4>Your Shortlisted Jobs</h4>
+<ul class="list-group">
+  {% for s in shortlisted %}
+  <li class="list-group-item">
+    <a href="{% url 'job_detail' s.job.id %}">{{ s.job.title }}</a>
+    {% if s.interview %}
+      <small>(Interview: {{ s.interview.interview_datetime }})</small>
+    {% else %}
+      <a href="{% url 'schedule_interview' s.id %}" class="btn btn-sm btn-outline-primary ms-3">Schedule Interview</a>
+    {% endif %}
+  </li>
+  {% empty %}
+    <li class="list-group-item">No shortlisted jobs yet.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

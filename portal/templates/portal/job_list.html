@@ -1,0 +1,15 @@
+{% extends 'portal/base.html' %}
+{% block content %}
+<h2>Available Jobs</h2>
+<div class="list-group">
+  {% for job in jobs %}
+  <a href="{% url 'job_detail' job.id %}" class="list-group-item list-group-item-action">
+    <h5>{{ job.title }}</h5>
+    <p>{{ job.description|truncatechars:100 }}</p>
+    <small>Location: {{ job.location }} | Last date: {{ job.last_date }}</small>
+  </a>
+  {% empty %}
+  <p>No jobs posted yet.</p>
+  {% endfor %}
+</div>
+{% endblock %}
